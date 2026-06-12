@@ -2,7 +2,7 @@
 // Keeps screen awake during workout via expo-keep-awake.
 // Timer uses AppState + timestamp correction to handle backgrounding.
 
-import React, { useEffect, useCallback, useRef, useState } from 'react';
+import React, { useEffect, useCallback, useState } from 'react';
 import {
   View,
   Text,
@@ -24,9 +24,8 @@ import {
 import { useSettingsStore } from '../../src/store/settingsStore';
 import { getStrings } from '../../src/i18n/strings';
 import WorkoutTimer from '../../src/components/WorkoutTimer';
-import { WorkoutPhase, GRIP_CONFIGS } from '../../src/data/workouts';
+import { GRIP_CONFIGS } from '../../src/data/workouts';
 import { speak, stopSpeaking, randomCue } from '../../src/services/voiceService';
-import { getCoachingCue } from '../../src/services/coachService';
 
 const VIBRATION_HANG_START = [0, 200, 100, 200]; // pattern: wait 0, vibrate 200, wait 100, vibrate 200
 const VIBRATION_SHORT = 150;
@@ -63,46 +62,12 @@ export default function TrainScreen() {
   const s = getStrings(language);
   const PHASE_CUES = s.phaseCues;
 
-  const coachingFiredRef = useRef<Set<string>>(new Set());
-  const [coachingText, setCoachingText] = useState('');
   const [timerDisplay, setTimerDisplay] = useState(timerSec);
 
   // Sync timer display to store on phase changes
   useEffect(() => {
     setTimerDisplay(timerSec);
-    coachingFiredRef.current.clear();
   }, [timerSec, phase]);
-
-  const fireCoaching = useCallback(
-    async (trigger: string) => {
-      if (!protocol || coachingFiredRef.current.has(trigger)) return;
-      coachingFiredRef.current.add(trigger);
-
-      let cue: string;
-      try {
-        cue = await getCoachingCue({
-          protocol,
-          phase,
-          currentSet,
-          totalSets,
-          currentRep,
-          totalReps: protocol.repsPerSet,
-          currentGrip: currentGrip ?? 'half-crimp',
-          sessionElapsedSec: 0,
-          completionPct,
-          language,
-        });
-      } catch {
-        const phaseKey =
-          phase === 'set-rest' ? 'set-rest' : phase === 'rest' ? 'rest' : phase;
-        cue = protocol.phaseInstructions[phaseKey as WorkoutPhase] ?? '';
-      }
-
-      setCoachingText(cue);
-      speak(cue, s.ttsLang);
-    },
-    [protocol, phase, currentSet, totalSets, currentRep, currentGrip, completionPct, language, s.ttsLang]
-  );
 
   // Announce phase transitions
   useEffect(() => {
@@ -115,7 +80,6 @@ export default function TrainScreen() {
       case 'hang':
         Vibration.vibrate(VIBRATION_HANG_START);
         speak(randomCue(PHASE_CUES.hangStart), s.ttsLang);
-        fireCoaching('hang-start');
         break;
       case 'rest':
         Vibration.vibrate(VIBRATION_SHORT);
@@ -124,13 +88,12 @@ export default function TrainScreen() {
       case 'set-rest':
         Vibration.vibrate(VIBRATION_SHORT);
         speak(randomCue(PHASE_CUES.setComplete), s.ttsLang);
-        fireCoaching('set-rest');
         break;
       case 'complete':
         speak(randomCue(PHASE_CUES.sessionComplete), s.ttsLang);
         break;
     }
-  }, [phase, isRunning, fireCoaching]);
+  }, [phase, isRunning]);
 
   // Timer tick handler — updates local display without touching store every second
   const handleTick = useCallback((remaining: number) => {
@@ -327,19 +290,12 @@ export default function TrainScreen() {
         </View>
 
         {/* Coaching text */}
-        {coachingText ? (
-          <View style={styles.coachingBox}>
-            <Text style={styles.coachingIcon}>🎯</Text>
-            <Text style={styles.coachingText}>{coachingText}</Text>
-          </View>
-        ) : (
-          <View style={styles.coachingBox}>
-            <Text style={styles.coachingIcon}>💬</Text>
-            <Text style={styles.coachingText}>
-              {protocol.phaseInstructions[phase] ?? ''}
-            </Text>
-          </View>
-        )}
+        <View style={styles.coachingBox}>
+          <Text style={styles.coachingIcon}>💬</Text>
+          <Text style={styles.coachingText}>
+            {protocol.phaseInstructions[phase] ?? ''}
+          </Text>
+        </View>
 
         {/* Session complete */}
         {isComplete && (

@@ -23,8 +23,6 @@ export interface AppStrings {
   chooseProtocol: string;
   researchSources: string;
   researchFooter: string;
-  aiEnabled: string;
-  aiDisabled: string;
   sessionInProgress: string;
   sessionInProgressMsg: string;
   cancel: string;
@@ -79,9 +77,6 @@ const en: AppStrings = {
     'Based on research by Eva López-Rivera, Lattice Training, and peer-reviewed sport science.',
   researchFooter:
     'Research sources: López-Rivera & González-Badillo (2019), Frontiers in Sports (2022), Gilmore et al. (2024)',
-  aiEnabled: 'AI coaching active — Claude will guide you through each phase.',
-  aiDisabled:
-    'Set EXPO_PUBLIC_ANTHROPIC_API_KEY to enable AI voice coaching. Fallback cues active.',
   sessionInProgress: 'Session In Progress',
   sessionInProgressMsg:
     'A workout is already running. Stop it first before starting a new one.',
@@ -180,9 +175,6 @@ const ja: AppStrings = {
     'Eva López-Rivera、Lattice Training、査読済みスポーツ科学の研究に基づく',
   researchFooter:
     '研究出典：López-Rivera & González-Badillo (2019)、Frontiers in Sports (2022)、Gilmore et al. (2024)',
-  aiEnabled: 'AIコーチング有効 — Claudeが各フェーズをガイドします。',
-  aiDisabled:
-    'EXPO_PUBLIC_ANTHROPIC_API_KEYを設定してAIコーチングを有効にしてください。代替キューを使用中。',
   sessionInProgress: 'セッション進行中',
   sessionInProgressMsg: '既にワークアウトが実行中です。停止してから新しいものを開始してください。',
   cancel: 'キャンセル',
