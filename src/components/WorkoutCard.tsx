@@ -3,6 +3,8 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { WorkoutProtocol } from '../data/workouts';
+import { useSettingsStore } from '../store/settingsStore';
+import { getStrings } from '../i18n/strings';
 
 interface WorkoutCardProps {
   protocol: WorkoutProtocol;
@@ -15,15 +17,12 @@ const DIFFICULTY_COLORS = {
   advanced: '#EF4444',
 };
 
-const DIFFICULTY_LABELS = {
-  beginner: 'BEGINNER',
-  intermediate: 'INTERMEDIATE',
-  advanced: 'ADVANCED',
-};
-
 export default function WorkoutCard({ protocol, onSelect }: WorkoutCardProps) {
+  const { language } = useSettingsStore();
+  const s = getStrings(language);
+
   const diffColor = DIFFICULTY_COLORS[protocol.difficulty];
-  const diffLabel = DIFFICULTY_LABELS[protocol.difficulty];
+  const diffLabel = s.difficulty[protocol.difficulty].toUpperCase();
 
   return (
     <TouchableOpacity

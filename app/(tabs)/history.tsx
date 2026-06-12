@@ -11,11 +11,13 @@ import {
   Alert,
 } from 'react-native';
 import { useWorkoutStore, CompletedSession } from '../../src/store/workoutStore';
+import { useSettingsStore } from '../../src/store/settingsStore';
+import { getStrings } from '../../src/i18n/strings';
 import { GRIP_CONFIGS } from '../../src/data/workouts';
 
-function formatDate(timestamp: number): string {
+function formatDate(timestamp: number, locale: string): string {
   const d = new Date(timestamp);
-  return d.toLocaleDateString('en-US', {
+  return d.toLocaleDateString(locale, {
     weekday: 'short',
     month: 'short',
     day: 'numeric',
@@ -31,18 +33,23 @@ function formatDurationSec(seconds: number): string {
   return `${mins}m ${secs}s`;
 }
 
-function SessionCard({ session }: { session: CompletedSession }) {
+function SessionCard({ session, locale, setsLabel, gripsLabel }: {
+  session: CompletedSession;
+  locale: string;
+  setsLabel: string;
+  gripsLabel: string;
+}) {
   return (
     <View style={styles.card}>
       <View style={styles.cardHeader}>
         <Text style={styles.protocolName}>{session.protocolName}</Text>
         <Text style={styles.duration}>{formatDurationSec(session.durationSec)}</Text>
       </View>
-      <Text style={styles.date}>{formatDate(session.startedAt)}</Text>
+      <Text style={styles.date}>{formatDate(session.startedAt, locale)}</Text>
 
       <View style={styles.statsRow}>
-        <StatItem label="Sets" value={String(session.totalSets)} />
-        <StatItem label="Grips" value={String(session.gripPositions.length)} />
+        <StatItem label={setsLabel} value={String(session.totalSets)} />
+        <StatItem label={gripsLabel} value={String(session.gripPositions.length)} />
       </View>
 
       {session.gripPositions.length > 0 && (
@@ -69,51 +76,58 @@ function StatItem({ label, value }: { label: string; value: string }) {
 
 export default function HistoryScreen() {
   const { completedSessions, clearHistory } = useWorkoutStore();
+  const { language } = useSettingsStore();
+  const s = getStrings(language);
+  const locale = language === 'ja' ? 'ja-JP' : 'en-US';
 
   function handleClearHistory() {
     Alert.alert(
-      'Clear History',
-      'Delete all session records? This cannot be undone.',
+      s.clearHistory,
+      s.clearHistoryMsg,
       [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Clear', style: 'destructive', onPress: clearHistory },
+        { text: s.cancel, style: 'cancel' },
+        { text: s.clear, style: 'destructive', onPress: clearHistory },
       ]
     );
   }
 
   const totalSessions = completedSessions.length;
-  const totalDurationSec = completedSessions.reduce((sum, s) => sum + s.durationSec, 0);
+  const totalDurationSec = completedSessions.reduce((sum, session) => sum + session.durationSec, 0);
 
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView style={styles.container} contentContainerStyle={styles.content}>
         <View style={styles.header}>
-          <Text style={styles.title}>History</Text>
+          <Text style={styles.title}>{s.history}</Text>
           {totalSessions > 0 && (
             <TouchableOpacity onPress={handleClearHistory}>
-              <Text style={styles.clearText}>Clear</Text>
+              <Text style={styles.clearText}>{s.clear}</Text>
             </TouchableOpacity>
           )}
         </View>
 
         {totalSessions > 0 && (
           <View style={styles.summaryRow}>
-            <SummaryItem label="Sessions" value={String(totalSessions)} />
-            <SummaryItem label="Total Time" value={formatDurationSec(totalDurationSec)} />
+            <SummaryItem label={s.sessions} value={String(totalSessions)} />
+            <SummaryItem label={s.totalTime} value={formatDurationSec(totalDurationSec)} />
           </View>
         )}
 
         {totalSessions === 0 ? (
           <View style={styles.emptyState}>
             <Text style={styles.emptyIcon}>📋</Text>
-            <Text style={styles.emptyTitle}>No Sessions Yet</Text>
-            <Text style={styles.emptySubtitle}>
-              Complete a workout to see your session history here.
-            </Text>
+            <Text style={styles.emptyTitle}>{s.noSessions}</Text>
+            <Text style={styles.emptySubtitle}>{s.noSessionsMsg}</Text>
           </View>
         ) : (
           completedSessions.map((session) => (
-            <SessionCard key={session.id} session={session} />
+            <SessionCard
+              key={session.id}
+              session={session}
+              locale={locale}
+              setsLabel={s.sets}
+              gripsLabel={s.grips}
+            />
           ))
         )}
       </ScrollView>

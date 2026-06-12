@@ -27,6 +27,7 @@ export interface CoachingContext {
   currentGrip: GripPosition;
   sessionElapsedSec: number;
   completionPct: number;
+  language: 'en' | 'ja';
 }
 
 // Fallback cues when API key is not available
@@ -90,8 +91,9 @@ Context:
 - Session ${Math.round(context.completionPct)}% complete
 
 Respond with ONLY the coaching cue — no preamble, no labels, no punctuation other than sentence-ending periods.
-The cue will be spoken aloud via text-to-speech, so it must be natural spoken English.
-Keep it motivating, technical, and specific to the current phase.`;
+The cue will be spoken aloud via text-to-speech, so it must sound natural when spoken.
+Keep it motivating, technical, and specific to the current phase.
+- Response language: ${context.language === 'ja' ? 'Japanese (日本語)' : 'English'}`;
 
   try {
     const message = await client.messages.create({

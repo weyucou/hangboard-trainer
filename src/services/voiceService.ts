@@ -20,7 +20,7 @@ function chunkText(text: string): string[] {
   return chunks;
 }
 
-export async function speak(text: string, onDone?: () => void): Promise<void> {
+export async function speak(text: string, language = 'en-US', onDone?: () => void): Promise<void> {
   const isSpeaking = await Speech.isSpeakingAsync();
   if (isSpeaking) {
     await Speech.stop();
@@ -34,7 +34,7 @@ export async function speak(text: string, onDone?: () => void): Promise<void> {
       return;
     }
     Speech.speak(chunks[index], {
-      language: 'en-US',
+      language: language,
       pitch: 1.0,
       rate: 0.85,
       onDone: () => speakChunk(index + 1),

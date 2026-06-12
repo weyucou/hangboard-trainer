@@ -8,27 +8,32 @@ import {
   ScrollView,
   SafeAreaView,
   Alert,
+  TouchableOpacity,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import WorkoutCard from '../../src/components/WorkoutCard';
 import { WORKOUT_PROTOCOLS, WorkoutProtocol } from '../../src/data/workouts';
 import { useWorkoutStore } from '../../src/store/workoutStore';
+import { useSettingsStore } from '../../src/store/settingsStore';
+import { getStrings } from '../../src/i18n/strings';
 import { isAIEnabled } from '../../src/services/coachService';
 
 export default function HomeScreen() {
   const router = useRouter();
   const { startWorkout, isRunning } = useWorkoutStore();
+  const { language, toggleLanguage } = useSettingsStore();
+  const s = getStrings(language);
   const aiEnabled = isAIEnabled();
 
   function handleSelectProtocol(protocol: WorkoutProtocol) {
     if (isRunning) {
       Alert.alert(
-        'Session In Progress',
-        'A workout is already running. Stop it first before starting a new one.',
+        s.sessionInProgress,
+        s.sessionInProgressMsg,
         [
-          { text: 'Cancel', style: 'cancel' },
+          { text: s.cancel, style: 'cancel' },
           {
-            text: 'Go to Training',
+            text: s.goToTraining,
             onPress: () => router.push('/(tabs)/train'),
           },
         ]
@@ -43,33 +48,31 @@ export default function HomeScreen() {
     <SafeAreaView style={styles.safeArea}>
       <ScrollView style={styles.container} contentContainerStyle={styles.content}>
         <View style={styles.header}>
-          <Text style={styles.title}>Hangboard Trainer</Text>
-          <Text style={styles.subtitle}>Evidence-based finger strength training</Text>
+          <View>
+            <Text style={styles.title}>{s.appTitle}</Text>
+            <Text style={styles.subtitle}>{s.appSubtitle}</Text>
+          </View>
+          <TouchableOpacity style={styles.langToggle} onPress={toggleLanguage}>
+            <Text style={styles.langToggleText}>{language === 'en' ? '日本語' : 'EN'}</Text>
+          </TouchableOpacity>
         </View>
 
         {!aiEnabled && (
           <View style={styles.aiBanner}>
             <Text style={styles.aiBannerIcon}>⚡</Text>
-            <Text style={styles.aiBannerText}>
-              Set EXPO_PUBLIC_ANTHROPIC_API_KEY to enable AI voice coaching.
-              Fallback cues active.
-            </Text>
+            <Text style={styles.aiBannerText}>{s.aiDisabled}</Text>
           </View>
         )}
 
         {aiEnabled && (
           <View style={[styles.aiBanner, styles.aiBannerActive]}>
             <Text style={styles.aiBannerIcon}>🤖</Text>
-            <Text style={[styles.aiBannerText, styles.aiBannerActiveText]}>
-              AI coaching active — Claude will guide you through each phase.
-            </Text>
+            <Text style={[styles.aiBannerText, styles.aiBannerActiveText]}>{s.aiEnabled}</Text>
           </View>
         )}
 
-        <Text style={styles.sectionTitle}>Choose Your Protocol</Text>
-        <Text style={styles.sectionSubtitle}>
-          Based on research by Eva López-Rivera, Lattice Training, and peer-reviewed sport science.
-        </Text>
+        <Text style={styles.sectionTitle}>{s.chooseProtocol}</Text>
+        <Text style={styles.sectionSubtitle}>{s.researchSources}</Text>
 
         {WORKOUT_PROTOCOLS.map((protocol) => (
           <WorkoutCard
@@ -80,10 +83,7 @@ export default function HomeScreen() {
         ))}
 
         <View style={styles.footer}>
-          <Text style={styles.footerText}>
-            Research sources: López-Rivera & González-Badillo (2019), Frontiers in Sports (2022),
-            Gilmore et al. (2024)
-          </Text>
+          <Text style={styles.footerText}>{s.researchFooter}</Text>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -103,6 +103,9 @@ const styles = StyleSheet.create({
     paddingBottom: 40,
   },
   header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
     paddingTop: 24,
     paddingBottom: 20,
   },
@@ -116,6 +119,20 @@ const styles = StyleSheet.create({
     color: '#9CA3AF',
     fontSize: 15,
     marginTop: 4,
+  },
+  langToggle: {
+    backgroundColor: '#1F2937',
+    borderRadius: 20,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderWidth: 1,
+    borderColor: '#3B82F6',
+    marginTop: 6,
+  },
+  langToggleText: {
+    color: '#93C5FD',
+    fontSize: 13,
+    fontWeight: '600',
   },
   aiBanner: {
     flexDirection: 'row',

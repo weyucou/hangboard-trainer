@@ -20,9 +20,11 @@ import {
   selectTotalSets,
   selectCompletionPct,
 } from '../../src/store/workoutStore';
+import { useSettingsStore } from '../../src/store/settingsStore';
+import { getStrings } from '../../src/i18n/strings';
 import WorkoutTimer from '../../src/components/WorkoutTimer';
 import { WorkoutPhase, GRIP_CONFIGS } from '../../src/data/workouts';
-import { speak, stopSpeaking, PHASE_CUES, randomCue } from '../../src/services/voiceService';
+import { speak, stopSpeaking, randomCue } from '../../src/services/voiceService';
 import { getCoachingCue } from '../../src/services/coachService';
 
 const VIBRATION_HANG_START = [0, 200, 100, 200]; // pattern: wait 0, vibrate 200, wait 100, vibrate 200
@@ -56,6 +58,10 @@ export default function TrainScreen() {
   const totalSets = useWorkoutStore(selectTotalSets);
   const completionPct = useWorkoutStore(selectCompletionPct);
 
+  const { language } = useSettingsStore();
+  const s = getStrings(language);
+  const PHASE_CUES = s.phaseCues;
+
   const coachingFiredRef = useRef<Set<string>>(new Set());
   const [coachingText, setCoachingText] = useState('');
   const [timerDisplay, setTimerDisplay] = useState(timerSec);
@@ -83,6 +89,7 @@ export default function TrainScreen() {
           currentGrip: currentGrip ?? 'half-crimp',
           sessionElapsedSec: 0,
           completionPct,
+          language,
         });
       } catch {
         const phaseKey =
@@ -91,9 +98,9 @@ export default function TrainScreen() {
       }
 
       setCoachingText(cue);
-      speak(cue);
+      speak(cue, s.ttsLang);
     },
-    [protocol, phase, currentSet, totalSets, currentRep, currentGrip, completionPct]
+    [protocol, phase, currentSet, totalSets, currentRep, currentGrip, completionPct, language, s.ttsLang]
   );
 
   // Announce phase transitions
@@ -102,24 +109,24 @@ export default function TrainScreen() {
 
     switch (phase) {
       case 'warmup':
-        speak(randomCue(PHASE_CUES.warmup));
+        speak(randomCue(PHASE_CUES.warmup), s.ttsLang);
         break;
       case 'hang':
         Vibration.vibrate(VIBRATION_HANG_START);
-        speak(randomCue(PHASE_CUES.hangStart));
+        speak(randomCue(PHASE_CUES.hangStart), s.ttsLang);
         fireCoaching('hang-start');
         break;
       case 'rest':
         Vibration.vibrate(VIBRATION_SHORT);
-        speak(randomCue(PHASE_CUES.restStart));
+        speak(randomCue(PHASE_CUES.restStart), s.ttsLang);
         break;
       case 'set-rest':
         Vibration.vibrate(VIBRATION_SHORT);
-        speak(randomCue(PHASE_CUES.setComplete));
+        speak(randomCue(PHASE_CUES.setComplete), s.ttsLang);
         fireCoaching('set-rest');
         break;
       case 'complete':
-        speak(randomCue(PHASE_CUES.sessionComplete));
+        speak(randomCue(PHASE_CUES.sessionComplete), s.ttsLang);
         break;
     }
   }, [phase, isRunning, fireCoaching]);
@@ -129,10 +136,10 @@ export default function TrainScreen() {
     setTimerDisplay(remaining);
 
     // Countdown cues at 3, 2, 1
-    if (remaining === 3) speak(PHASE_CUES.countdown3);
-    if (remaining === 2) speak(PHASE_CUES.countdown2);
-    if (remaining === 1) speak(PHASE_CUES.countdown1);
-  }, []);
+    if (remaining === 3) speak(PHASE_CUES.countdown3, s.ttsLang);
+    if (remaining === 2) speak(PHASE_CUES.countdown2, s.ttsLang);
+    if (remaining === 1) speak(PHASE_CUES.countdown1, s.ttsLang);
+  }, [PHASE_CUES, s.ttsLang]);
 
   // Called when current timer reaches zero — advance the workout state machine
   const handleTimerComplete = useCallback(() => {
@@ -142,7 +149,7 @@ export default function TrainScreen() {
       case 'warmup': {
         // Transition to first hang
         const gripCfg = currentGrip ? GRIP_CONFIGS[currentGrip] : null;
-        if (gripCfg) speak(PHASE_CUES.nextGrip(gripCfg.label));
+        if (gripCfg) speak(PHASE_CUES.nextGrip(gripCfg.label), s.ttsLang);
         setPhase('hang');
         setTimer(protocol.hangDurationSec);
         break;
@@ -168,7 +175,7 @@ export default function TrainScreen() {
           if (hasMoreGrips) {
             const nextGrip = protocol.gripPositions[currentGripIndex + 1];
             const nextGripCfg = nextGrip ? GRIP_CONFIGS[nextGrip] : null;
-            if (nextGripCfg) speak(PHASE_CUES.nextGrip(nextGripCfg.label));
+            if (nextGripCfg) speak(PHASE_CUES.nextGrip(nextGripCfg.label), s.ttsLang);
             setPhase('set-rest');
             setTimer(protocol.interSetRestSec);
           } else {
@@ -187,7 +194,7 @@ export default function TrainScreen() {
         setTimer(protocol.hangDurationSec);
         const setLabel = PHASE_CUES.setNumber(currentSet, totalSets);
         const repLabel = PHASE_CUES.repNumber(currentRep, protocol.repsPerSet);
-        speak(`${setLabel} ${repLabel}`);
+        speak(`${setLabel} ${repLabel}`, s.ttsLang);
         break;
       }
 
@@ -196,7 +203,7 @@ export default function TrainScreen() {
         setPhase('hang');
         setTimer(protocol.hangDurationSec);
         const setAnn = PHASE_CUES.setNumber(currentSet, totalSets);
-        speak(setAnn);
+        speak(setAnn, s.ttsLang);
         break;
       }
 
@@ -217,16 +224,18 @@ export default function TrainScreen() {
     completeSession,
     setPhase,
     setTimer,
+    PHASE_CUES,
+    s.ttsLang,
   ]);
 
   function handleStop() {
     Alert.alert(
-      'Stop Workout',
-      'Are you sure you want to end this session?',
+      s.stopWorkout,
+      s.stopWorkoutMsg,
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: s.cancel, style: 'cancel' },
         {
-          text: 'Stop',
+          text: s.stop,
           style: 'destructive',
           onPress: () => {
             stopSpeaking();
@@ -253,10 +262,10 @@ export default function TrainScreen() {
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.emptyState}>
           <Text style={styles.emptyIcon}>🏋️</Text>
-          <Text style={styles.emptyTitle}>No Active Workout</Text>
-          <Text style={styles.emptySubtitle}>Select a protocol from the Workouts tab to begin.</Text>
+          <Text style={styles.emptyTitle}>{s.noActiveWorkout}</Text>
+          <Text style={styles.emptySubtitle}>{s.noActiveWorkoutMsg}</Text>
           <TouchableOpacity style={styles.homeButton} onPress={() => router.push('/(tabs)/index')}>
-            <Text style={styles.homeButtonText}>Choose Workout</Text>
+            <Text style={styles.homeButtonText}>{s.chooseWorkout}</Text>
           </TouchableOpacity>
         </View>
       </SafeAreaView>
@@ -289,17 +298,17 @@ export default function TrainScreen() {
           <View style={styles.progressRow}>
             <View style={styles.progressItem}>
               <Text style={styles.progressValue}>{currentSet}</Text>
-              <Text style={styles.progressItemLabel}>Set of {totalSets}</Text>
+              <Text style={styles.progressItemLabel}>{s.setOf(currentSet, totalSets)}</Text>
             </View>
             <View style={styles.progressSeparator} />
             <View style={styles.progressItem}>
               <Text style={styles.progressValue}>{currentRep}</Text>
-              <Text style={styles.progressItemLabel}>Rep of {protocol.repsPerSet}</Text>
+              <Text style={styles.progressItemLabel}>{s.repOf(currentRep, protocol.repsPerSet)}</Text>
             </View>
             <View style={styles.progressSeparator} />
             <View style={styles.progressItem}>
               <Text style={styles.progressValue}>{currentGripIndex + 1}</Text>
-              <Text style={styles.progressItemLabel}>Grip of {protocol.gripPositions.length}</Text>
+              <Text style={styles.progressItemLabel}>{s.gripOf(currentGripIndex + 1, protocol.gripPositions.length)}</Text>
             </View>
           </View>
         )}
@@ -335,7 +344,7 @@ export default function TrainScreen() {
         {isComplete && (
           <View style={styles.completeBox}>
             <Text style={styles.completeEmoji}>🏆</Text>
-            <Text style={styles.completeTitle}>Session Complete!</Text>
+            <Text style={styles.completeTitle}>{s.sessionComplete}</Text>
             <Text style={styles.completeSubtitle}>{protocol.cooldownCue}</Text>
             <TouchableOpacity
               style={styles.doneButton}
@@ -344,7 +353,7 @@ export default function TrainScreen() {
                 router.replace('/(tabs)/history');
               }}
             >
-              <Text style={styles.doneButtonText}>View History</Text>
+              <Text style={styles.doneButtonText}>{s.viewHistory}</Text>
             </TouchableOpacity>
           </View>
         )}
@@ -353,20 +362,20 @@ export default function TrainScreen() {
         {!isComplete && (
           <View style={styles.controls}>
             <TouchableOpacity style={styles.stopButton} onPress={handleStop}>
-              <Text style={styles.stopButtonText}>STOP</Text>
+              <Text style={styles.stopButtonText}>{s.stop}</Text>
             </TouchableOpacity>
             <TouchableOpacity
               style={[styles.pauseButton, isPaused && styles.resumeButton]}
               onPress={handlePauseResume}
             >
-              <Text style={styles.pauseButtonText}>{isPaused ? 'RESUME' : 'PAUSE'}</Text>
+              <Text style={styles.pauseButtonText}>{isPaused ? s.resume : s.pause}</Text>
             </TouchableOpacity>
           </View>
         )}
 
         {isPaused && (
           <View style={styles.pausedBanner}>
-            <Text style={styles.pausedText}>PAUSED</Text>
+            <Text style={styles.pausedText}>{s.paused}</Text>
           </View>
         )}
       </View>
