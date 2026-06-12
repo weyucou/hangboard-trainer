@@ -16,14 +16,12 @@ import { WORKOUT_PROTOCOLS, WorkoutProtocol } from '../../src/data/workouts';
 import { useWorkoutStore } from '../../src/store/workoutStore';
 import { useSettingsStore } from '../../src/store/settingsStore';
 import { getStrings } from '../../src/i18n/strings';
-import { isAIEnabled } from '../../src/services/coachService';
 
 export default function HomeScreen() {
   const router = useRouter();
   const { startWorkout, isRunning } = useWorkoutStore();
   const { language, toggleLanguage } = useSettingsStore();
   const s = getStrings(language);
-  const aiEnabled = isAIEnabled();
 
   function handleSelectProtocol(protocol: WorkoutProtocol) {
     if (isRunning) {
@@ -56,20 +54,6 @@ export default function HomeScreen() {
             <Text style={styles.langToggleText}>{language === 'en' ? '日本語' : 'EN'}</Text>
           </TouchableOpacity>
         </View>
-
-        {!aiEnabled && (
-          <View style={styles.aiBanner}>
-            <Text style={styles.aiBannerIcon}>⚡</Text>
-            <Text style={styles.aiBannerText}>{s.aiDisabled}</Text>
-          </View>
-        )}
-
-        {aiEnabled && (
-          <View style={[styles.aiBanner, styles.aiBannerActive]}>
-            <Text style={styles.aiBannerIcon}>🤖</Text>
-            <Text style={[styles.aiBannerText, styles.aiBannerActiveText]}>{s.aiEnabled}</Text>
-          </View>
-        )}
 
         <Text style={styles.sectionTitle}>{s.chooseProtocol}</Text>
         <Text style={styles.sectionSubtitle}>{s.researchSources}</Text>
@@ -133,34 +117,6 @@ const styles = StyleSheet.create({
     color: '#93C5FD',
     fontSize: 13,
     fontWeight: '600',
-  },
-  aiBanner: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    backgroundColor: '#1F2937',
-    borderRadius: 12,
-    padding: 14,
-    marginBottom: 20,
-    borderWidth: 1,
-    borderColor: '#374151',
-    gap: 10,
-  },
-  aiBannerActive: {
-    borderColor: '#3B82F6',
-    backgroundColor: '#1E3A5F22',
-  },
-  aiBannerIcon: {
-    fontSize: 18,
-    marginTop: 1,
-  },
-  aiBannerText: {
-    color: '#9CA3AF',
-    fontSize: 13,
-    flex: 1,
-    lineHeight: 18,
-  },
-  aiBannerActiveText: {
-    color: '#93C5FD',
   },
   sectionTitle: {
     color: '#F9FAFB',
