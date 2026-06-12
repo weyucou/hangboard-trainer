@@ -12,6 +12,7 @@ import {
   Alert,
   Vibration,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useKeepAwake } from 'expo-keep-awake';
 import {
@@ -343,7 +344,8 @@ export default function TrainScreen() {
         {/* Session complete */}
         {isComplete && (
           <View style={styles.completeBox}>
-            <Text style={styles.completeEmoji}>🏆</Text>
+            <View style={styles.completeIconWrap}>
+              <Ionicons name="trophy" size={48} color="#F59E0B" /></View>
             <Text style={styles.completeTitle}>{s.sessionComplete}</Text>
             <Text style={styles.completeSubtitle}>{protocol.cooldownCue}</Text>
             <TouchableOpacity
@@ -563,9 +565,9 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     marginBottom: 20,
   },
-  completeEmoji: {
-    fontSize: 48,
+  completeIconWrap: {
     marginBottom: 12,
+    alignItems: 'center',
   },
   completeTitle: {
     color: '#F9FAFB',
