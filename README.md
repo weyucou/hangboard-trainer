@@ -30,41 +30,9 @@ Protocols are sourced from peer-reviewed sport science research:
 
 ## Installation
 
-### Option A — Run on your phone (fastest, no build required)
+### Option A — Install as a native APK/IPA via EAS Build
 
-1. **Install Expo Go** on your device:
-   - iOS: [App Store → Expo Go](https://apps.apple.com/app/expo-go/id982107779)
-   - Android: [Play Store → Expo Go](https://play.google.com/store/apps/details?id=host.exp.exponent)
-
-2. **Clone and install dependencies:**
-
-   ```bash
-   git clone https://github.com/weyucou/hangboard-trainer.git
-   cd hangboard-trainer
-   npm install
-   ```
-
-3. **Configure the AI coaching key** (optional — app works without it):
-
-   ```bash
-   cp .env.example .env.local
-   # Edit .env.local and set EXPO_PUBLIC_ANTHROPIC_KEY=<your key>
-   # Get a key at https://console.anthropic.com/
-   ```
-
-4. **Start the dev server:**
-
-   ```bash
-   npm start
-   ```
-
-   Scan the QR code with **Expo Go** (Android) or the **Camera app** (iOS).
-
----
-
-### Option B — Install as a native APK/IPA via EAS Build
-
-Use this to install the app like a normal app — no Expo Go required.
+Use this to install the app as a standalone native app.
 
 **Prerequisites:** [EAS CLI](https://docs.expo.dev/build/setup/) and an [Expo account](https://expo.dev/signup).
 
@@ -84,7 +52,7 @@ npx expo run:android --variant release
 
 ---
 
-### Option C — iOS Simulator / Android Emulator (local dev)
+### Option B — iOS Simulator / Android Emulator (local dev)
 
 **Prerequisites:**
 - iOS Simulator: macOS + Xcode 15+
