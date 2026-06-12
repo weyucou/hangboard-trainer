@@ -36,6 +36,13 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="max-hang"
+        options={{
+          title: 'Max Hang',
+          tabBarIcon: ({ color }) => <Text style={{ fontSize: 20, color }}>⏱</Text>,
+        }}
+      />
+      <Tabs.Screen
         name="history"
         options={{
           title: 'History',

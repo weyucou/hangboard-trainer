@@ -56,6 +56,19 @@ export interface AppStrings {
   difficulty: Record<'beginner' | 'intermediate' | 'advanced', string>;
   ttsLang: string;
   phaseCues: PhaseCues;
+  maxHangTitle: string;
+  maxHangSubtitle: string;
+  maxHangSelectGrip: string;
+  maxHangPersonalBest: string;
+  maxHangStartHang: string;
+  maxHangRelease: string;
+  maxHangLastAttempts: string;
+  maxHangNoAttempts: string;
+  maxHangNoAttemptsMsg: string;
+  maxHangClearHistory: string;
+  maxHangClearHistoryMsg: string;
+  maxHangSeconds: (sec: number) => string;
+  maxHangNewPB: string;
 }
 
 const en: AppStrings = {
@@ -104,6 +117,19 @@ const en: AppStrings = {
     advanced: 'ADVANCED',
   },
   ttsLang: 'en-US',
+  maxHangTitle: 'Max Hang Test',
+  maxHangSubtitle: 'Measure your maximum hang duration to track finger strength progress',
+  maxHangSelectGrip: 'Select Grip Position',
+  maxHangPersonalBest: 'Personal Best',
+  maxHangStartHang: 'START HANG',
+  maxHangRelease: 'RELEASE',
+  maxHangLastAttempts: 'Recent Attempts',
+  maxHangNoAttempts: 'No attempts yet',
+  maxHangNoAttemptsMsg: 'Select a grip and start hanging to record your first attempt.',
+  maxHangClearHistory: 'Clear Hang History',
+  maxHangClearHistoryMsg: 'Delete all max hang records? This cannot be undone.',
+  maxHangSeconds: (sec) => `${sec}s`,
+  maxHangNewPB: 'New Personal Best!',
   phaseCues: {
     warmup: [
       'Begin your warm up. Light movement and progressive hangs.',
@@ -191,6 +217,19 @@ const ja: AppStrings = {
     advanced: '上級者',
   },
   ttsLang: 'ja-JP',
+  maxHangTitle: '最大ハングテスト',
+  maxHangSubtitle: '最大ハング時間を計測して指の強さの進歩を追跡しましょう',
+  maxHangSelectGrip: 'グリップを選択',
+  maxHangPersonalBest: '自己ベスト',
+  maxHangStartHang: 'ハング開始',
+  maxHangRelease: '離す',
+  maxHangLastAttempts: '最近の試み',
+  maxHangNoAttempts: 'まだ試みがありません',
+  maxHangNoAttemptsMsg: 'グリップを選択してハングを始めると記録が表示されます。',
+  maxHangClearHistory: '記録を消去',
+  maxHangClearHistoryMsg: '全ての最大ハング記録を削除しますか？取り消せません。',
+  maxHangSeconds: (sec) => `${sec}秒`,
+  maxHangNewPB: '新しい自己ベスト！',
   phaseCues: {
     warmup: [
       'ウォームアップを始めましょう。軽い動きから徐々に進めてください。',
