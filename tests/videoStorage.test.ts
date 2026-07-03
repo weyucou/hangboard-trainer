@@ -10,7 +10,10 @@ jest.mock('expo-file-system/legacy', () => ({
   makeDirectoryAsync: jest.fn(),
 }));
 
-import { formatBytes, attemptVideoUri } from '../src/services/videoStorage';
+import { getInfoAsync } from 'expo-file-system/legacy';
+import { formatBytes, attemptVideoUri, videoFileExists } from '../src/services/videoStorage';
+
+const mockGetInfo = jest.mocked(getInfoAsync);
 
 describe('formatBytes', () => {
   it('renders non-positive and non-finite input as "0 B"', () => {
@@ -44,5 +47,18 @@ describe('attemptVideoUri', () => {
     expect(attemptVideoUri('attempt-1')).toBe(
       'file:///documents/attempts/attempt-1.mov'
     );
+  });
+});
+
+describe('videoFileExists', () => {
+  it('is true when the file is present on disk', async () => {
+    mockGetInfo.mockResolvedValueOnce({ exists: true, uri: 'file:///v.mov', size: 10 } as never);
+    await expect(videoFileExists('file:///v.mov')).resolves.toBe(true);
+    expect(mockGetInfo).toHaveBeenCalledWith('file:///v.mov');
+  });
+
+  it('is false when the file is missing', async () => {
+    mockGetInfo.mockResolvedValueOnce({ exists: false, uri: 'file:///gone.mov' } as never);
+    await expect(videoFileExists('file:///gone.mov')).resolves.toBe(false);
   });
 });

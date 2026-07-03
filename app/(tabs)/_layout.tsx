@@ -50,6 +50,13 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="attempts"
+        options={{
+          title: 'Log',
+          tabBarIcon: ({ color }) => <Text style={{ fontSize: 20, color }}>🎬</Text>,
+        }}
+      />
+      <Tabs.Screen
         name="history"
         options={{
           title: 'History',
