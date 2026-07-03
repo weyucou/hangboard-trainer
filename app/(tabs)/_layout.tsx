@@ -43,6 +43,13 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="gym"
+        options={{
+          title: 'Gym',
+          tabBarIcon: ({ color }) => <Text style={{ fontSize: 20, color }}>🎥</Text>,
+        }}
+      />
+      <Tabs.Screen
         name="history"
         options={{
           title: 'History',

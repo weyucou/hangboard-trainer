@@ -67,6 +67,32 @@ export interface AppStrings {
   maxHangClearHistoryMsg: string;
   maxHangSeconds: (sec: number) => string;
   maxHangNewPB: string;
+  // Gym record flow
+  gymTitle: string;
+  gymSubtitle: string;
+  gymRecord: string;
+  gymStop: string;
+  gymFlipCamera: string;
+  gymCameraStarting: string;
+  gymPermissionTitle: string;
+  gymPermissionMessage: string;
+  gymGrantPermission: string;
+  gymOpenSettings: string;
+  gymFormTitle: string;
+  gymNameLabel: string;
+  gymNamePlaceholder: string;
+  gymGradeLabel: string;
+  gymGradePlaceholder: string;
+  gymResultLabel: string;
+  gymResultSend: string;
+  gymResultAttempt: string;
+  gymSave: string;
+  gymSaving: string;
+  gymDiscard: string;
+  gymDiscardTitle: string;
+  gymDiscardMessage: string;
+  gymSaveErrorTitle: string;
+  gymSaveErrorMessage: string;
 }
 
 const en: AppStrings = {
@@ -125,6 +151,32 @@ const en: AppStrings = {
   maxHangClearHistoryMsg: 'Delete all max hang records? This cannot be undone.',
   maxHangSeconds: (sec) => `${sec}s`,
   maxHangNewPB: 'New Personal Best!',
+  gymTitle: 'Record Attempt',
+  gymSubtitle: 'Film your boulder attempt and log the result',
+  gymRecord: 'RECORD',
+  gymStop: 'STOP',
+  gymFlipCamera: 'Flip camera',
+  gymCameraStarting: 'Starting camera…',
+  gymPermissionTitle: 'Camera & Microphone Access',
+  gymPermissionMessage:
+    'Recording boulder attempts needs camera and microphone access. Enable both to start recording.',
+  gymGrantPermission: 'Grant Permission',
+  gymOpenSettings: 'Open Settings',
+  gymFormTitle: 'Save Attempt',
+  gymNameLabel: 'Gym',
+  gymNamePlaceholder: 'e.g. Boulder Project',
+  gymGradeLabel: 'Grade',
+  gymGradePlaceholder: 'e.g. V4',
+  gymResultLabel: 'Result',
+  gymResultSend: 'Send',
+  gymResultAttempt: 'Attempt',
+  gymSave: 'Save',
+  gymSaving: 'Saving…',
+  gymDiscard: 'Discard',
+  gymDiscardTitle: 'Discard Recording',
+  gymDiscardMessage: 'Delete this recording? It will not be saved.',
+  gymSaveErrorTitle: 'Save Failed',
+  gymSaveErrorMessage: 'Could not save the recording. Please try again.',
   phaseCues: {
     warmup: [
       'Begin your warm up. Light movement and progressive hangs.',
@@ -222,6 +274,32 @@ const ja: AppStrings = {
   maxHangClearHistoryMsg: '全ての最大ハング記録を削除しますか？取り消せません。',
   maxHangSeconds: (sec) => `${sec}秒`,
   maxHangNewPB: '新しい自己ベスト！',
+  gymTitle: 'トライを記録',
+  gymSubtitle: 'ボルダーのトライを撮影して結果を記録',
+  gymRecord: '録画',
+  gymStop: '停止',
+  gymFlipCamera: 'カメラ切替',
+  gymCameraStarting: 'カメラを起動中…',
+  gymPermissionTitle: 'カメラとマイクへのアクセス',
+  gymPermissionMessage:
+    'ボルダーのトライを録画するにはカメラとマイクへのアクセスが必要です。両方を許可して録画を開始してください。',
+  gymGrantPermission: 'アクセスを許可',
+  gymOpenSettings: '設定を開く',
+  gymFormTitle: 'トライを保存',
+  gymNameLabel: 'ジム',
+  gymNamePlaceholder: '例：Boulder Project',
+  gymGradeLabel: 'グレード',
+  gymGradePlaceholder: '例：V4',
+  gymResultLabel: '結果',
+  gymResultSend: '完登',
+  gymResultAttempt: 'トライ',
+  gymSave: '保存',
+  gymSaving: '保存中…',
+  gymDiscard: '破棄',
+  gymDiscardTitle: '録画を破棄',
+  gymDiscardMessage: 'この録画を削除しますか？保存されません。',
+  gymSaveErrorTitle: '保存に失敗',
+  gymSaveErrorMessage: '録画を保存できませんでした。もう一度お試しください。',
   phaseCues: {
     warmup: [
       'ウォームアップを始めましょう。軽い動きから徐々に進めてください。',
