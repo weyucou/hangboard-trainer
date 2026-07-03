@@ -33,6 +33,14 @@
           "icon": "./assets/icon.png",
           "color": "#111827"
         }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Hangboard Trainer to access your camera to record boulder attempts.",
+          "microphonePermission": "Allow Hangboard Trainer to access your microphone to record audio with your boulder attempts.",
+          "recordAudioAndroid": true
+        }
       ]
     ],
     "experiments": {
