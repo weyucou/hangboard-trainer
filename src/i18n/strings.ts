@@ -93,6 +93,25 @@ export interface AppStrings {
   gymDiscardMessage: string;
   gymSaveErrorTitle: string;
   gymSaveErrorMessage: string;
+  // Gym attempts list / playback
+  gymLogTitle: string;
+  gymRecordingsLabel: string;
+  gymStorageLabel: string;
+  gymManageHint: string;
+  gymNoAttempts: string;
+  gymNoAttemptsMsg: string;
+  gymAttemptsCount: (count: number) => string;
+  gymClearAll: string;
+  gymClearAllTitle: string;
+  gymClearAllMessage: string;
+  gymDelete: string;
+  gymDeleteTitle: string;
+  gymDeleteMessage: string;
+  gymDeleteErrorTitle: string;
+  gymDeleteErrorMessage: string;
+  gymUnavailableTitle: string;
+  gymUnavailableMessage: string;
+  gymClosePlayer: string;
 }
 
 const en: AppStrings = {
@@ -177,6 +196,24 @@ const en: AppStrings = {
   gymDiscardMessage: 'Delete this recording? It will not be saved.',
   gymSaveErrorTitle: 'Save Failed',
   gymSaveErrorMessage: 'Could not save the recording. Please try again.',
+  gymLogTitle: 'Boulder Log',
+  gymRecordingsLabel: 'Recordings',
+  gymStorageLabel: 'Storage',
+  gymManageHint: 'Tap a recording to play · long-press to delete',
+  gymNoAttempts: 'No Recordings Yet',
+  gymNoAttemptsMsg: 'Record a boulder attempt on the Gym tab to see it here.',
+  gymAttemptsCount: (count) => (count === 1 ? '1 attempt' : `${count} attempts`),
+  gymClearAll: 'Clear All',
+  gymClearAllTitle: 'Clear All Recordings',
+  gymClearAllMessage: 'Delete all recordings and their video files? This cannot be undone.',
+  gymDelete: 'Delete',
+  gymDeleteTitle: 'Delete Recording',
+  gymDeleteMessage: 'Delete this recording and its video file? This cannot be undone.',
+  gymDeleteErrorTitle: 'Delete Failed',
+  gymDeleteErrorMessage: 'Could not delete the recording. Please try again.',
+  gymUnavailableTitle: 'Recording Unavailable',
+  gymUnavailableMessage: "This recording's video file could not be found on this device.",
+  gymClosePlayer: 'Close',
   phaseCues: {
     warmup: [
       'Begin your warm up. Light movement and progressive hangs.',
@@ -300,6 +337,24 @@ const ja: AppStrings = {
   gymDiscardMessage: 'この録画を削除しますか？保存されません。',
   gymSaveErrorTitle: '保存に失敗',
   gymSaveErrorMessage: '録画を保存できませんでした。もう一度お試しください。',
+  gymLogTitle: 'ボルダー記録',
+  gymRecordingsLabel: '録画数',
+  gymStorageLabel: '使用容量',
+  gymManageHint: 'タップで再生・長押しで削除',
+  gymNoAttempts: '録画がありません',
+  gymNoAttemptsMsg: 'ジムタブでボルダーのトライを録画するとここに表示されます。',
+  gymAttemptsCount: (count) => `${count}トライ`,
+  gymClearAll: 'すべて消去',
+  gymClearAllTitle: 'すべての録画を消去',
+  gymClearAllMessage: 'すべての録画と動画ファイルを削除しますか？取り消せません。',
+  gymDelete: '削除',
+  gymDeleteTitle: '録画を削除',
+  gymDeleteMessage: 'この録画と動画ファイルを削除しますか？取り消せません。',
+  gymDeleteErrorTitle: '削除に失敗',
+  gymDeleteErrorMessage: '録画を削除できませんでした。もう一度お試しください。',
+  gymUnavailableTitle: '録画は利用できません',
+  gymUnavailableMessage: 'この録画の動画ファイルがこの端末で見つかりませんでした。',
+  gymClosePlayer: '閉じる',
   phaseCues: {
     warmup: [
       'ウォームアップを始めましょう。軽い動きから徐々に進めてください。',

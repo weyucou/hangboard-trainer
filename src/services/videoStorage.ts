@@ -48,6 +48,14 @@ export async function deleteVideoFile(uri: string): Promise<void> {
   await FileSystem.deleteAsync(uri, { idempotent: true });
 }
 
+// Whether a stored recording still exists on disk. Playback checks this before
+// opening the player so a file removed out-of-band surfaces as "unavailable"
+// rather than a crash.
+export async function videoFileExists(uri: string): Promise<boolean> {
+  const info = await FileSystem.getInfoAsync(uri);
+  return info.exists;
+}
+
 // Size of a stored video in bytes (0 if the file is missing).
 export async function getFileSizeBytes(uri: string): Promise<number> {
   const info = await FileSystem.getInfoAsync(uri);
