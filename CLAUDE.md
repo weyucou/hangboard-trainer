@@ -12,16 +12,17 @@ See `README.md` for setup. Related: `weyucou/kadaiko-climbinggym-tracker` (bould
 
 ```bash
 npm ci
-npm test                             # jest-expo
+npm test                                            # jest-expo
 npx tsc --noEmit
-npx expo export --platform android   # bundle check; fails until #19 is fixed
+npx expo export --platform android                  # bundle check
+npx expo prebuild --no-install --platform android   # native config check; run in a scratch clone
 ```
 
-There is no CI, so run these locally. `npm test` and `tsc` do not exercise bundling or native config.
+There is no CI, so run these locally. `npm test` and `tsc` do not exercise bundling or native config. `prebuild` writes `android/` and rewrites `package.json`, neither of which belongs in a commit.
 
 ## Build Constraints
 
-- **Store-distributed Expo Go does not run SDK 56** ([changelog](https://expo.dev/changelog/sdk-56)). Run on a device with a native build (`npx expo run:android`, blocked by #19) or an SDK 56 Expo Go installed outside the stores (the changelog lists how, per platform). The `expo-camera` permission strings in `app.json` apply only to native builds.
+- **Store-distributed Expo Go does not run SDK 56** ([changelog](https://expo.dev/changelog/sdk-56)). Run on a device with a native build (`npx expo run:android`) or an SDK 56 Expo Go installed outside the stores (the changelog lists how, per platform). The `expo-camera` permission strings in `app.json` apply only to native builds.
 - **`.npmrc` sets `legacy-peer-deps=true`**, and `package-lock.json` was generated with it: `npm ci` fails without it. It also means npm does not install peer dependencies, so add required peers to `package.json` explicitly.
 
 ## Gym Video-Record Integration Contract

@@ -1,6 +1,6 @@
 // Voice coaching service using expo-speech
 // Note: expo-speech does not override iOS silent mode.
-// For production, consider pre-recorded audio clips via expo-av for guaranteed silent-mode delivery.
+// For production, consider pre-recorded audio clips via expo-audio for guaranteed silent-mode delivery.
 
 import * as Speech from 'expo-speech';
 
