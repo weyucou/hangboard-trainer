@@ -18,7 +18,7 @@ npx expo export --platform android                  # bundle check
 npx expo prebuild --no-install --platform android   # native config check; run in a scratch clone
 ```
 
-There is no CI, so run these locally. `npm test` and `tsc` do not exercise bundling or native config. `prebuild` writes `android/` and rewrites `package.json`, neither of which belongs in a commit.
+On every PR, CI (`.github/workflows/ci.yml`) runs all of these except `prebuild`, plus a gitleaks secret scan; run `prebuild` locally. `npm test` and `tsc` do not exercise bundling or native config. `prebuild` writes `android/` and rewrites `package.json`, neither of which belongs in a commit.
 
 ## Build Constraints
 
